@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoldVault | Admin Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090a0d;color:#eee;font-family:Arial,sans-serif;padding:25px}
+.container{max-width:900px;margin:50px auto}
+h1{color:#d8b75c}
+.card{background:#15171c;padding:25px;border:1px solid #292b30;border-radius:14px;margin:18px 0}
+input{width:100%;padding:13px;margin:8px 0;background:#0d0f12;color:white;border:1px solid #393b40;border-radius:8px}
+button{padding:12px 18px;background:#d8b75c;color:#111;border:0;border-radius:8px;font-weight:bold;margin:5px;cursor:pointer}
+.secondary{background:#292c32;color:white}
+.hidden{display:none}
+.product{padding:15px;border-bottom:1px solid #333}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>GOLDVAULT ADMIN</h1>
+
+<div class="card" id="login">
+<h2>Administrator Login</h2>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="card">
+<h2>Dashboard</h2>
+<p>Welcome to your store administration.</p>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+<h2>Products</h2>
+<input id="productName" placeholder="Product name">
+<input id="goldAmount" type="number" placeholder="Gold amount">
+<input id="productPrice" type="number" step="0.01" placeholder="Price">
+<input id="productImage" placeholder="Image URL">
+<button onclick="saveProduct()">Add product</button>
+<div id="products"></div>
+</div>
+</div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://tfbynxmnbhqsgzrhpeku.supabase.co";
+const SUPABASE_KEY = "sb_publishable_n0VUbyEuBOTAPkuuMqGLNg_gs5nrVpx";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+async function login(){
+ const email=document.getElementById("email").value;
+ const password=document.getElementById("password").value;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){
+  document.getElementById("loginMessage").textContent=error.message;
+  return;
+ }
+ await checkUser();
+}
+
+async function checkUser(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user)return;
+
+ // Only the configured administrator account
+ if(user.id!=="7b0a5688-653d-4a2b-a8b9-0a4f08aab1b1"){
+  await db.auth.signOut();
+  alert("Access denied.");
+  return;
+ }
+
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ loadProducts();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ location.reload();
+}
+
+async function loadProducts(){
+ const {data,error}=await db.from("products").select("*").order("position");
+ const box=document.getElementById("products");
+ if(error){box.textContent=error.message;return;}
+ box.innerHTML="";
+ data.forEach(p=>{
+  const item=document.createElement("div");
+  item.className="product";
+  const name=document.createElement("strong");
+  name.textContent=p.name;
+  const details=document.createElement("p");
+  details.textContent=p.gold_amount+" Gold — €"+p.price;
+  const del=document.createElement("button");
+  del.className="secondary";
+  del.textContent="Delete";
+  del.onclick=()=>deleteProduct(p.id);
+  item.append(name,details,del);
+  box.appendChild(item);
+ });
+}
+
+async function saveProduct(){
+ const name=document.getElementById("productName").value.trim();
+ const gold=Number(document.getElementById("goldAmount").value);
+ const price=Number(document.getElementById("productPrice").value);
+ const image=document.getElementById("productImage").value.trim();
+
+ if(!name||!gold||!Number.isFinite(price)||price<0){
+  alert("Please enter valid product details.");
+  return;
+ }
+
+ const {error}=await db.from("products").insert({
+  name:name,
+  gold_amount:gold,
+  price:price,
+  image_url:image,
+  active:true
+ });
+
+ if(error){alert(error.message);return;}
+ document.getElementById("productName").value="";
+ document.getElementById("goldAmount").value="";
+ document.getElementById("productPrice").value="";
+ document.getElementById("productImage").value="";
+ loadProducts();
+}
+
+async function deleteProduct(id){
+ if(!confirm("Delete this product?"))return;
+ const {error}=await db.from("products").delete().eq("id",id);
+ if(error){alert(error.message);return;}
+ loadProducts();
+}
+
+db.auth.getSession().then(({data})=>{
+ if(data.session)checkUser();
+});
+</script>
+</body>
+</html>
