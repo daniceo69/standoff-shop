@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoldVault | Standoff 2 Gold Store</title>
+<meta name="description" content="Premium Standoff 2 Gold Store.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#090a0d;
+  --panel:#111318;
+  --gold:#e7bd60;
+  --muted:#92949d;
+  --border:#25272e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:#fff;
+  font-family:Inter,sans-serif;
+}
+header{
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:30px}
+nav a{color:#aaa;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+.hero{
+  text-align:center;
+  padding:100px 20px 85px;
+  background:radial-gradient(ellipse at top,#352a153d,transparent 65%);
+}
+.tag{
+  color:var(--gold);
+  border:1px solid #80652e;
+  border-radius:30px;
+  padding:8px 15px;
+  font-size:11px;
+  letter-spacing:2px;
+}
+.hero h1{
+  font-size:clamp(42px,8vw,76px);
+  font-weight:900;
+  margin:30px 0 15px;
+  letter-spacing:-4px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:15px;line-height:1.8}
+.main-btn{
+  display:inline-block;
+  margin-top:30px;
+  padding:15px 28px;
+  background:var(--gold);
+  color:#111;
+  font-weight:800;
+  border-radius:7px;
+  text-decoration:none;
+  font-size:13px;
+}
+.section{padding:65px 7%}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:30px}
+.section-title p{color:var(--muted);font-size:13px;margin-top:10px}
+.products{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  max-width:1050px;
+  margin:auto;
+}
+.product{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:30px 23px;
+  border-radius:12px;
+  text-align:center;
+  transition:.2s;
+}
+.product:hover{border-color:var(--gold);transform:translateY(-4px)}
+.coin{
+  width:78px;height:78px;
+  margin:0 auto 22px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-size:35px;
+  color:#211909;
+  background:linear-gradient(135deg,#fff0a8,#c08c32);
+  box-shadow:0 0 30px #d8aa4530;
+}
+.product h3{font-size:20px}
+.product .quantity{color:var(--muted);font-size:12px;margin:9px 0 20px}
+.price{font-size:23px;color:var(--gold);font-weight:800}
+.buy{
+  display:block;
+  width:100%;
+  margin-top:22px;
+  padding:13px;
+  background:#242017;
+  border:1px solid #5a4826;
+  color:var(--gold);
+  border-radius:6px;
+  font-weight:700;
+  text-decoration:none;
+}
+.buy:hover{background:var(--gold);color:#111}
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  max-width:1050px;
+  margin:auto;
+}
+.feature{
+  padding:25px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:10px;
+}
+.feature h3{font-size:15px;margin-bottom:10px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.7}
+footer{
+  border-top:1px solid var(--border);
+  padding:30px 7%;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  line-height:2;
+}
+@media(max-width:700px){
+  header{padding:0 5%}
+  nav{gap:12px}
+  nav a{font-size:10px}
+  .products,.features{grid-template-columns:1fr}
+  .hero{padding:80px 18px}
+  .hero h1{letter-spacing:-2px}
+  .section{padding:50px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">GOLD<span>VAULT.</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#support">Support</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <span class="tag">PREMIUM GAMING STORE</span>
+  <h1>YOUR GOLD.<br><span>YOUR GAME.</span></h1>
+  <p>
+    Welcome to GoldVault.<br>
+    Your destination for Standoff 2 Gold.
+  </p>
+  <a href="#shop" class="main-btn">EXPLORE SHOP →</a>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-title">
+    <h2>Gold Packages</h2>
+    <p>Choose your preferred Gold package.</p>
+  </div>
+
+  <div class="products">
+    <div class="product">
+      <div class="coin">G</div>
+      <h3>Starter Pack</h3>
+      <p class="quantity">1,000 Gold</p>
+      <div class="price">Coming Soon</div>
+      <a href="#support" class="buy">Order Now →</a>
+    </div>
+
+    <div class="product">
+      <div class="coin">G</div>
+      <h3>Pro Pack</h3>
+      <p class="quantity">5,000 Gold</p>
+      <div class="price">Coming Soon</div>
+      <a href="#support" class="buy">Order Now →</a>
+    </div>
+
+    <div class="product">
+      <div class="coin">G</div>
+      <h3>Ultimate Pack</h3>
+      <p class="quantity">10,000 Gold</p>
+      <div class="price">Coming Soon</div>
+      <a href="#support" class="buy">Order Now →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-title">
+    <h2>Why GoldVault?</h2>
+    <p>A simple and transparent shopping experience.</p>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <h3>✦ Competitive Prices</h3>
+      <p>Affordable packages with clear pricing.</p>
+    </div>
+    <div class="feature">
+      <h3>✦ Customer Support</h3>
+      <p>Help with questions and order information.</p>
+    </div>
+    <div class="feature">
+      <h3>✦ Order Updates</h3>
+      <p>Stay informed about your order status.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="support">
+  <div class="section-title">
+    <h2>Need Help?</h2>
+    <p>Contact our support team for assistance.</p>
+    <a href="#" class="main-btn">DISCORD SUPPORT</a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">GOLD<span>VAULT.</span></div>
+  <p>Independent gaming store. Not affiliated with Standoff 2 or its developers.</p>
+  <p>© 2026 GoldVault. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
